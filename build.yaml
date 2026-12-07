@@ -1,68 +1,37 @@
 # ==============================================================================
-# mtk64ebt ドングル接続 (1000Hz ESB) ファームウェア ビルドマトリクス (build.yaml)
+# mtk64ebt ドングル接続 (1000Hz ESB) 左ボール構成 + 自動マウス改造 (feature/takashi-aml-dongle)
+# 作者 right_left_dongle_rev4 から左ボール構成に必要なものだけ残している
+# PC ↔ ドングル(USB Central) ↔ 左手ボール/右手エンコーダー(1000Hz ESB)
 # ==============================================================================
-# PC ↔ ドングル(USB Central) ↔ 左右手/フット(1000Hz ESB 超低遅延通信)
-# ==============================================================================
-
 ---
 include:
-  # ----------------------------------------------------------------------------
-  # 1. ドングル親機 (Centrals)
-  # ----------------------------------------------------------------------------
-  # 【ドングル・OLED付きセントラル】レイヤー/BongoCat/WPM/モディファイア表示対応
+  # 【ドングル・OLED付きセントラル】レイヤー/BongoCat/WPM/モディファイア表示
   - board: xiao_ble//zmk
     shield: mtk64_DONGLE rgbled_adapter dongle_display
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: mtk64_DONGLE_display
 
-  # 【ドングル・ディスプレイなしセントラル】シンプル構成 (USB Central)
+  # 【ドングル・画面なしセントラル】(OLEDなしで試すとき用)
   - board: xiao_ble//zmk
     shield: mtk64_DONGLE rgbled_adapter
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: mtk64_DONGLE
 
-  # ----------------------------------------------------------------------------
-  # 2. 標準構成ペリフェラル (ESB Peripherals: 右手トラックボール / 左手キー)
-  # ----------------------------------------------------------------------------
-  # 【右手・ESBペリフェラル】(PAW3222トラックボール＋キー、ID:2、1000Hz ESB送信)
-  - board: xiao_ble//zmk
-    shield: mtk64_R rgbled_adapter
-    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_BLE=n -DCONFIG_ZMK_SPLIT_BLE=n -DCONFIG_ZMK_SPLIT_ESB=y -DCONFIG_ZMK_SPLIT_ESB_PERIPHERAL_ID=2
-    artifact-name: mtk64_R_dongle
-
-  # 【左手・ESBペリフェラル】(エンコーダー＋キー、ID:1、1000Hz ESB送信)
-  - board: xiao_ble//zmk
-    shield: mtk64_L rgbled_adapter
-    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_BLE=n -DCONFIG_ZMK_SPLIT_BLE=n -DCONFIG_ZMK_SPLIT_ESB=y -DCONFIG_ZMK_SPLIT_ESB_PERIPHERAL_ID=1
-    artifact-name: mtk64_L_dongle
-
-  # 【フット・ESBペリフェラル】(フットスイッチ、ID:3、1000Hz ESB送信)
-  - board: xiao_ble//zmk
-    shield: mtk64_FOOT rgbled_adapter
-    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_BLE=n -DCONFIG_ZMK_SPLIT_BLE=n -DCONFIG_ZMK_SPLIT_ESB=y -DCONFIG_ZMK_SPLIT_ESB_PERIPHERAL_ID=3
-    artifact-name: mtk64_FOOT_dongle
-
-  # ----------------------------------------------------------------------------
-  # 3. 変則構成 (左手ボール / 右手エンコーダー)
-  # ----------------------------------------------------------------------------
-  # 【左手ボール・ESBペリフェラル】(PAW3222トラックボール＋キー、ID:1、1000Hz ESB送信)
+  # 【左手ボール・ESBペリフェラル】(PAW3222トラックボール＋キー、ID:1)
   - board: xiao_ble//zmk
     shield: mtk64_leftball_L rgbled_adapter
     cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_BLE=n -DCONFIG_ZMK_SPLIT_BLE=n -DCONFIG_ZMK_SPLIT_ESB=y -DCONFIG_ZMK_SPLIT_ESB_PERIPHERAL_ID=1
     artifact-name: mtk64_L_leftball
 
-  # 【右手エンコーダー・ESBペリフェラル】(エンコーダー＋キー、ID:2、1000Hz ESB送信)
+  # 【右手エンコーダー・ESBペリフェラル】(エンコーダー＋キー、ID:2)
   - board: xiao_ble//zmk
     shield: mtk64_leftball_R rgbled_adapter
     cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_BLE=n -DCONFIG_ZMK_SPLIT_BLE=n -DCONFIG_ZMK_SPLIT_ESB=y -DCONFIG_ZMK_SPLIT_ESB_PERIPHERAL_ID=2
     artifact-name: mtk64_R_leftball
 
-  # ----------------------------------------------------------------------------
-  # 4. ユーティリティ
-  # ----------------------------------------------------------------------------
-  # 【設定リセット】BLEペアリング情報・NVS設定の初期化用
+  # 【設定リセット】
   - board: xiao_ble//zmk
     shield: settings_reset
     artifact-name: settings_reset
