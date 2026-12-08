@@ -134,14 +134,14 @@ static void update_layer_state(struct aml_state *state, bool activate) {
     if (activate) {
         state->waiting = false;
         state->movement = 0;
-        zmk_keymap_layer_activate(state->toggle_layer, false);
-        LOG_DBG("AML Layer %d activated", state->toggle_layer);
+        int r = zmk_keymap_layer_activate(state->toggle_layer, false);
+        LOG_INF("AMLDBG layer %d activate ret=%d active=%d", state->toggle_layer, r, zmk_keymap_layer_active(state->toggle_layer));
     } else {
         state->held_buttons = 0;
         state->click_lock = 0;
         k_work_cancel_delayable(&layer_disable_work);
         zmk_keymap_layer_deactivate(state->toggle_layer, false);
-        LOG_DBG("AML Layer %d deactivated", state->toggle_layer);
+        LOG_INF("AMLDBG layer %d deactivated", state->toggle_layer);
     }
 }
 
@@ -170,6 +170,7 @@ static void layer_action_work_cb(struct k_work *work) {
 
     struct layer_state_action action;
     while (k_msgq_get(&aml_action_msgq, &action, K_NO_WAIT) == 0) {
+        LOG_INF("AMLDBG work action=%d enabled=%d active=%d btn=%d scr=%d", action.activate, g_aml_enabled, data->state.is_active, data->state.held_buttons, is_scrolling(cfg));
         if (!action.activate) {
             // クリック中・スクロール中はタイムアウトしない
             if (data->state.held_buttons == 0 && !is_scrolling(cfg)) {
@@ -377,7 +378,14 @@ static void handle_motion(const struct aml_config *cfg, struct aml_state *st,
     st->last_motion = now;
     st->movement += amount;
 
+    {
+        static uint32_t dbg_m;
+        if ((dbg_m++ % 100) == 0) {
+            LOG_INF("AMLDBG motion amt=%d mv=%d thr=%d wait=%d", amount, st->movement, current_threshold(cfg), st->waiting);
+        }
+    }
     if (st->movement >= current_threshold(cfg)) {
+        LOG_INF("AMLDBG threshold reached -> enqueue activate");
         st->movement = 0;
         st->waiting = false;
         enqueue_action(true);
@@ -393,6 +401,12 @@ static int aml_handle_event(const struct device *dev, struct input_event *event,
         return -EINVAL;
     }
 
+    {
+        static uint32_t dbg_n;
+        if ((dbg_n++ % 200) == 0) {
+            LOG_INF("AMLDBG ev#%u type=%d code=%d val=%d enabled=%d p1=%d p2=%d", dbg_n, event->type, event->code, event->value, g_aml_enabled, param1, param2);
+        }
+    }
     // AML が無効の場合は何もせず素通し
     if (!g_aml_enabled) {
         return ZMK_INPUT_PROC_CONTINUE;
