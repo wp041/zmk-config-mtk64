@@ -1,0 +1,8 @@
+# Copyright (c) 2026 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+description: Sign-extend REL_X / REL_Y as int16 after &zip_zxy decompression
+
+compatible: "zmk,input-processor-sign16"
+
+include: ip_zero_param.yaml

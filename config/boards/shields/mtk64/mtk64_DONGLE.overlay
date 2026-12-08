@@ -17,21 +17,30 @@
 };
 
 / {
+    zip_sign16: zip_sign16 {
+        compatible = "zmk,input-processor-sign16";
+        #input-processor-cells = <0>;
+    };
+};
+
+/ {
     trackball_listener: trackball_listener {
         compatible = "zmk,input-listener";
         status = "okay";
         device = <&trackball_split>;
-        input-processors = <&zip_zxy>, <&zip_aml 6 500>;
+        // &zip_zxy は負の値を 65535 などで出すので &zip_sign16 で int16 に戻す。
+        // レイヤー別の子ノードは基本チェーンより先に走るので、そちらの先頭にも入れる。
+        input-processors = <&zip_zxy>, <&zip_sign16>, <&zip_aml 6 500>;
 
         snipe {
             layers = <1>;
-            input-processors = <&zip_xy_scaler 1 2>;
+            input-processors = <&zip_sign16>, <&zip_xy_scaler 1 2>;
             process-next;
         };
 
         scroll {
             layers = <3>;
-            input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_inverter>, <&zip_scroll_scaler 1 64>;
+            input-processors = <&zip_sign16>, <&zip_xy_to_scroll_mapper>, <&zip_scroll_inverter>, <&zip_scroll_scaler 1 64>;
             process-next;
         };
 
@@ -39,7 +48,7 @@
         // 元実装: 100 カウントで 1 ノッチ @500CPI -> 1558CPI で約 300 だったが速すぎ、600・400・200・80は遅すぎ、20は速すぎたので 40
         aml_scroll {
             layers = <7>;
-            input-processors = <&zip_scroll_axis_lock>, <&zip_xy_to_scroll_mapper>, <&zip_scroll_inverter>, <&zip_scroll_scaler 1 40>;
+            input-processors = <&zip_sign16>, <&zip_scroll_axis_lock>, <&zip_xy_to_scroll_mapper>, <&zip_scroll_inverter>, <&zip_scroll_scaler 1 40>;
             process-next;
         };
     };
