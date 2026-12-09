@@ -8,8 +8,7 @@ include:
   # 【ドングル・OLED付きセントラル】レイヤー/BongoCat/WPM/モディファイア表示
   - board: xiao_ble//zmk
     shield: mtk64_DONGLE rgbled_adapter dongle_display
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    # ZMK Studio は使わないので外し、USB シリアルは警告ログの出力に使う
     artifact-name: mtk64_DONGLE_display
 
   # 【ドングル・画面なしセントラル】(OLEDなしで試すとき用)
