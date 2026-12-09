@@ -14,6 +14,8 @@ manifest:
       url-base: https://github.com/englmaxi
     - name: nrfconnect
       url-base: https://github.com/nrfconnect
+    - name: wp041
+      url-base: https://github.com/wp041
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -31,9 +33,11 @@ manifest:
     - name: zmk-dongle-display
       remote: mentako-ya
       revision: mtk64_rev4
+    # 診断用: badjeff/zmk-feature-split-esb main (6380089) に計測だけを足した版 (CONFIG_ZMK_SPLIT_ESB_DIAG)
+    # 元に戻すときは remote: badjeff / revision: main に戻す
     - name: zmk-feature-split-esb
-      remote: badjeff
-      revision: main
+      remote: wp041
+      revision: 928f9a34672c7091062e2cb304928f9bdfa079c9
     - name: sdk-nrf
       remote: badjeff
       revision: v3.1-branch+zmk-fixes
