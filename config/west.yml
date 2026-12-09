@@ -33,11 +33,13 @@ manifest:
     - name: zmk-dongle-display
       remote: mentako-ya
       revision: mtk64_rev4
-    # 診断用: badjeff/zmk-feature-split-esb main (6380089) に計測だけを足した版 (CONFIG_ZMK_SPLIT_ESB_DIAG)
+    # 修正版: badjeff/zmk-feature-split-esb main (6380089) に計測 (diag-v1, 928f9a3) と
+    # 送信バッファの競合・空回り・再送・重複の修正 (fix-v1) を足した版
+    # 計測だけの版に戻すときは revision: 928f9a34672c7091062e2cb304928f9bdfa079c9、
     # 元に戻すときは remote: badjeff / revision: main に戻す
     - name: zmk-feature-split-esb
       remote: wp041
-      revision: 928f9a34672c7091062e2cb304928f9bdfa079c9
+      revision: 431eb9a2c9ebf2072e60dee16ad0de4069c8f935
     - name: sdk-nrf
       remote: badjeff
       revision: v3.1-branch+zmk-fixes
