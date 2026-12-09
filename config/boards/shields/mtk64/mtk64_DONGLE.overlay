@@ -88,8 +88,7 @@
         page-offset = <0>;
         display-offset = <0>;
         multiplex-ratio = <63>;
-        segment-remap;
-        com-invdir;
+        // 表示を 180 度回転 (元は segment-remap; com-invdir; を指定していた)
         inversion-on;
         prechargep = <0x22>;
     };
