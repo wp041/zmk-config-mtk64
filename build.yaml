@@ -30,6 +30,24 @@ include:
     cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_BLE=n -DCONFIG_ZMK_SPLIT_BLE=n -DCONFIG_ZMK_SPLIT_ESB=y -DCONFIG_ZMK_SPLIT_ESB_PERIPHERAL_ID=2
     artifact-name: mtk64_R_leftball
 
+  # ---- 1Mbps 版 (fix-v3 の試し用) ----
+  # 電波が弱いときに届きやすくなる代わりに、1 通の送信に約 2 倍の時間がかかる。
+  # ドングル・左・右の 3 台をそろえて書くこと (2Mbps 版と混ぜると通信できない)
+  - board: xiao_ble//zmk
+    shield: mtk64_DONGLE rgbled_adapter dongle_display
+    cmake-args: -DCONFIG_ZMK_SPLIT_ESB_BITRATE_1MBPS=y
+    artifact-name: mtk64_DONGLE_display_1M
+
+  - board: xiao_ble//zmk
+    shield: mtk64_leftball_L rgbled_adapter
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_BLE=n -DCONFIG_ZMK_SPLIT_BLE=n -DCONFIG_ZMK_SPLIT_ESB=y -DCONFIG_ZMK_SPLIT_ESB_PERIPHERAL_ID=1 -DCONFIG_ZMK_SPLIT_ESB_BITRATE_1MBPS=y
+    artifact-name: mtk64_L_leftball_1M
+
+  - board: xiao_ble//zmk
+    shield: mtk64_leftball_R rgbled_adapter
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_BLE=n -DCONFIG_ZMK_SPLIT_BLE=n -DCONFIG_ZMK_SPLIT_ESB=y -DCONFIG_ZMK_SPLIT_ESB_PERIPHERAL_ID=2 -DCONFIG_ZMK_SPLIT_ESB_BITRATE_1MBPS=y
+    artifact-name: mtk64_R_leftball_1M
+
   # 【設定リセット】
   - board: xiao_ble//zmk
     shield: settings_reset

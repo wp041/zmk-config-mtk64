@@ -36,13 +36,15 @@ manifest:
     # 修正版: badjeff/zmk-feature-split-esb main (6380089) に計測 (diag-v1, 928f9a3)、
     # 送信バッファの競合・空回り・再送・重複の修正 (fix-v1, 431eb9a)、
     # キーを送り直しているあいだにボールのデータでキーの置き場所がなくならないようにする修正
-    # (fix-v2, 68865ac。左右のファームだけに入る) を足した版
+    # (fix-v2, 68865ac。左右のファームだけに入る)、
+    # 離し損ねたキーの自動解除・ボールの動きの足し合わせ・1Mbps の切り替え (fix-v3, 8e51a95) を足した版
+    # fix-v2 に戻すときは revision: 68865ac689511b4ccc1f7fae5328f26108ef7eeb、
     # fix-v1 に戻すときは revision: 431eb9a2c9ebf2072e60dee16ad0de4069c8f935、
     # 計測だけの版に戻すときは revision: 928f9a34672c7091062e2cb304928f9bdfa079c9、
     # 元に戻すときは remote: badjeff / revision: main に戻す
     - name: zmk-feature-split-esb
       remote: wp041
-      revision: 68865ac689511b4ccc1f7fae5328f26108ef7eeb
+      revision: 8e51a95c106e72731064b806eef33749dc6bd7ae
     - name: sdk-nrf
       remote: badjeff
       revision: v3.1-branch+zmk-fixes
