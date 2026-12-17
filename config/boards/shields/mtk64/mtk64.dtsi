@@ -187,6 +187,13 @@
         activation-gap-ms = <20>;
         click-lock-movement = <90>;
         scroll-layer = <7>;
+        /*
+         * AML のマウスボタン (左 A/S/D/F = 25-28、右 J/K/L/; = 31-34)。これ以外のキーは、
+         * Ctrl・Shift などの修飾キーも含めて、押した瞬間に AML を抜ける
+         * (Ctrl を押してから L を押すと、右クリックではなく Ctrl+L になる)。
+         * マウスボタンを押している間とスクロール中は、今まで通り抜けない
+         */
+        excluded-positions = <25 26 27 28 31 32 33 34>;
     };
 
     zip_scroll_axis_lock: zip_scroll_axis_lock {
