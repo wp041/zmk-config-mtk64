@@ -39,7 +39,12 @@ manifest:
     # (fix-v2, 68865ac。左右のファームだけに入る)、
     # 離し損ねたキーの自動解除・ボールの動きの足し合わせ・1Mbps の切り替え (fix-v3, 8e51a95)、
     # 左右の入力を起きた順に渡す仕組み (fix-v4, 1ccff3a)、
-    # ボールの送信の最短間隔 (fix-v5, 38a0e7b。.conf で値を入れた左手だけに効く) を足した版
+    # ボールの送信の最短間隔 (fix-v5, 38a0e7b。.conf で値を入れた左手だけに効く)、
+    # ドングルが左右の周波数を順番に聞く仕組みと押しっぱなし防止 (fix-v6, 60cffc6。
+    # .conf で値を入れたドングルだけに効く) を足した版
+    # fix-v5 に戻すときは revision: 38a0e7b58010e8befa4d3ae27fc971accf949ba6
+    # (ドングルの .conf の CENTRAL_RF_CH_2・CENTRAL_RF_CH_WINDOW_US・CENTRAL_SILENT_RELEASE_MS
+    # の行を消し、右手の .conf の CONFIG_ZMK_SPLIT_ESB_RF_CH を 5 に戻す)、
     # fix-v4 に戻すときは revision: 1ccff3ab7752e8cee45c0d02e807bb7bf9a95ddb
     # (左手の .conf の CONFIG_ZMK_SPLIT_ESB_INPUT_MIN_INTERVAL_MS も消す)、
     # fix-v3 に戻すときは revision: 8e51a95c106e72731064b806eef33749dc6bd7ae
@@ -50,7 +55,7 @@ manifest:
     # 元に戻すときは remote: badjeff / revision: main に戻す
     - name: zmk-feature-split-esb
       remote: wp041
-      revision: 38a0e7b58010e8befa4d3ae27fc971accf949ba6
+      revision: 60cffc6f0bad38a5345dd43ffcb16678d797d6b6
     - name: sdk-nrf
       remote: badjeff
       revision: v3.1-branch+zmk-fixes
