@@ -38,7 +38,10 @@ manifest:
     # キーを送り直しているあいだにボールのデータでキーの置き場所がなくならないようにする修正
     # (fix-v2, 68865ac。左右のファームだけに入る)、
     # 離し損ねたキーの自動解除・ボールの動きの足し合わせ・1Mbps の切り替え (fix-v3, 8e51a95)、
-    # 左右の入力を起きた順に渡す仕組み (fix-v4, 1ccff3a) を足した版
+    # 左右の入力を起きた順に渡す仕組み (fix-v4, 1ccff3a)、
+    # ボールの送信の最短間隔 (fix-v5, 38a0e7b。.conf で値を入れた左手だけに効く) を足した版
+    # fix-v4 に戻すときは revision: 1ccff3ab7752e8cee45c0d02e807bb7bf9a95ddb
+    # (左手の .conf の CONFIG_ZMK_SPLIT_ESB_INPUT_MIN_INTERVAL_MS も消す)、
     # fix-v3 に戻すときは revision: 8e51a95c106e72731064b806eef33749dc6bd7ae
     # (3 台の .conf の CONFIG_ZMK_SPLIT_ESB_ORDER=y も消す)、
     # fix-v2 に戻すときは revision: 68865ac689511b4ccc1f7fae5328f26108ef7eeb、
@@ -47,7 +50,7 @@ manifest:
     # 元に戻すときは remote: badjeff / revision: main に戻す
     - name: zmk-feature-split-esb
       remote: wp041
-      revision: 1ccff3ab7752e8cee45c0d02e807bb7bf9a95ddb
+      revision: 38a0e7b58010e8befa4d3ae27fc971accf949ba6
     - name: sdk-nrf
       remote: badjeff
       revision: v3.1-branch+zmk-fixes
