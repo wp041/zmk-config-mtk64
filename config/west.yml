@@ -41,7 +41,10 @@ manifest:
     # 左右の入力を起きた順に渡す仕組み (fix-v4, 1ccff3a)、
     # ボールの送信の最短間隔 (fix-v5, 38a0e7b。.conf で値を入れた左手だけに効く)、
     # ドングルが左右の周波数を順番に聞く仕組みと押しっぱなし防止 (fix-v6, 60cffc6。
-    # .conf で値を入れたドングルだけに効く) を足した版
+    # .conf で値を入れたドングルだけに効く)、ドングルが周波数ごとの雑音を測る仕組み
+    # (fix-v6-noise, 33cce08。.conf で有効にしたドングルだけに入る) を足した版
+    # fix-v6 に戻すときは revision: 60cffc6f0bad38a5345dd43ffcb16678d797d6b6
+    # (ドングルの .conf の CONFIG_ZMK_SPLIT_ESB_CENTRAL_NOISE=y の行も消す)、
     # fix-v5 に戻すときは revision: 38a0e7b58010e8befa4d3ae27fc971accf949ba6
     # (ドングルの .conf の CENTRAL_RF_CH_2・CENTRAL_RF_CH_WINDOW_US・CENTRAL_SILENT_RELEASE_MS
     # の行を消し、右手の .conf の CONFIG_ZMK_SPLIT_ESB_RF_CH を 5 に戻す)、
@@ -55,7 +58,7 @@ manifest:
     # 元に戻すときは remote: badjeff / revision: main に戻す
     - name: zmk-feature-split-esb
       remote: wp041
-      revision: 60cffc6f0bad38a5345dd43ffcb16678d797d6b6
+      revision: 33cce088cf8af1127c91ff03383e8a7798ccc551
     - name: sdk-nrf
       remote: badjeff
       revision: v3.1-branch+zmk-fixes
